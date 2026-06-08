@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault | Téléchargement de Jeux PC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">GAME<span>VAULT</span></div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Accueil</a>
+            <a href="#">Action</a>
+            <a href="#">Aventure</a>
+            <a href="#">RPG</a>
+        </div>
+        
+        <div id="authContainer" class="auth-box">
+            <input type="password" id="adminPasswordInput" placeholder="Clé Admin...">
+            <button id="loginBtn" class="btn-connect">Connexion</button>
+        </div>
+    </nav>
+
+   <header class="hero-section" id="heroBanner">
+        <div class="hero-overlay"></div> <div class="hero-content">
+            <span class="badge" id="heroBadge">À LA UNE</span>
+            <h1 class="hero-title" id="heroTitle">Chargement...</h1>
+            <p class="hero-description" id="heroDescription">Sélection du meilleur jeu en cours...</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-download" id="heroDownloadBtn" style="text-decoration: none; text-align: center;">Télécharger</a>
+                <a href="#" class="btn-more" id="heroMoreBtn" style="text-decoration: none; text-align: center;">En savoir plus</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="catalog-section">
+        
+        <section class="admin-panel hidden" id="adminPanelSection">
+            <h3>Panneau d'Administration : Ajouter un Jeu</h3>
+            <form id="addGameForm">
+                <div class="form-group">
+                    <input type="text" id="gameId" placeholder="ID unique (ex: gta-6)" required>
+                    <input type="text" id="gameTitle" placeholder="Titre du jeu" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="gameSize" placeholder="Taille (ex: 50 Go)" required>
+                    <select id="gameStatus">
+                        <option value="Gratuit">Gratuit</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="gameCategory">
+                        <option value="Action">Action</option>
+                        <option value="Aventure">Aventure</option>
+                        <option value="RPG">RPG</option>
+                    </select>
+                    <input type="number" id="gameRating" placeholder="Note du jeu (0 à 5)" step="0.1" min="0" max="5" required>
+                </div>
+                <input type="url" id="gameImage" placeholder="Lien URL de l'image de couverture" required>
+                <input type="text" id="gameConfig" placeholder="Configuration requise" required>
+                <input type="url" id="gameLink" placeholder="Lien de téléchargement du fichier (URL)" required>
+                <textarea id="gameDescription" placeholder="Description du jeu..." rows="3" required></textarea>
+                
+                <button type="submit" class="btn-submit">Publier le jeu sur le site</button>
+            </form>
+        </section>
+
+        <div class="category-filters">
+    <button class="btn-filter active" data-category="Tous">Tous</button>
+    <button class="btn-filter" data-category="Action">Action</button>
+    <button class="btn-filter" data-category="Aventure">Aventure</button>
+    <button class="btn-filter" data-category="Course">Course</button>
+    <button class="btn-filter" data-category="Combat">Combat</button>
+    <button class="btn-filter" data-category="RPG">RPG (Rôle)</button>
+    <button class="btn-filter" data-category="Sport">Sport</button>
+    <button class="btn-filter" data-category="Simulation">Simulation</button>
+    <button class="btn-filter" data-category="Stratégie">Stratégie</button>
+    <button class="btn-filter" data-category="Horreur">Horreur</button>
+    <button class="btn-filter" data-category="Survie">Survie</button>
+</div>
+
+        <div class="search-container">
+            <input type="text" id="searchBar" placeholder="Rechercher un jeu par mot-clé..." autocomplete="off">
+        </div>
+
+        <h2 class="section-title">Dernières Nouveautés</h2>
+        <div class="games-grid" id="gamesGrid"></div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 GAMEVAULT. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

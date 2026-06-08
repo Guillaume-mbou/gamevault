@@ -1,0 +1,636 @@
+/* ==========================================================================
+   GAMEVAULT - REDESIGN : MODERN LIGHT MINIMALIST STYLE (2026)
+   ========================================================================== */
+
+/* Variables de thème moderne et lumineux */
+:root {
+    --bg-main: #f8fafc;          /* Fond général de la page (blanc cassé/ardoise très léger) */
+    --bg-card: #ffffff;          /* Fond des cartes et panneaux (blanc pur) */
+    --bg-nav: #ffffff;           /* Fond de la barre de navigation */
+    --text-main: #0f172a;        /* Texte principal (ardoise foncé, très lisible) */
+    --text-muted: #475569;       /* Texte secondaire */
+    --accent: #2563eb;           /* Bleu moderne électrique pour les accents importants */
+    --accent-hover: #1d4ed8;     /* Bleu plus foncé pour le survol */
+    --border-color: #e2e8f0;     /* Bordures fines et discrètes */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    --radius: 12px;
+}
+
+/* Reset de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background-color 0.3s ease;
+}
+
+/* Cache les éléments proprement */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   BARRE DE NAVIGATION
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 5%;
+    background-color: var(--bg-nav);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    color: var(--accent);
+}
+
+/* Bloc d'authentification */
+.auth-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-box input {
+    background: #f1f5f9;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-box input:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+}
+
+.btn-connect {
+    background: var(--text-main);
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-connect:hover {
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   BANNIÈRE (HERO SECTION DYNAMIQUE)
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 100px 5%;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 40px;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    transition: background-image 0.5s ease-in-out;
+}
+
+/* Voile de dégradé pour garantir la lisibilité du texte sur l'image */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 40%, rgba(255,255,255,0) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2; /* Passe au-dessus du voile */
+}
+
+.badge {
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.hero-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+
+.hero-description {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-download {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-download:hover {
+    background: var(--accent-hover);
+}
+
+.btn-more {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-more:hover {
+    background: #f1f5f9;
+}
+
+/* ==========================================================================
+   PANNEAU D'ADMINISTRATION
+   ========================================================================== */
+.admin-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-md);
+}
+
+.admin-panel h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.form-group {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group input, 
+.form-group select,
+.admin-panel input,
+.admin-panel select,
+.admin-panel textarea {
+    flex: 1;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.form-group input, 
+.form-group select {
+    margin-bottom: 0;
+}
+
+.admin-panel input:focus,
+.admin-panel select:focus,
+.admin-panel textarea:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+}
+
+.btn-submit {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 0;
+}
+
+.btn-submit:hover {
+    background: var(--accent-hover);
+}
+
+/* ==========================================================================
+   FILTRES, RECHERCHE & TITRES
+   ========================================================================== */
+.catalog-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px 20px;
+}
+
+.category-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap; /* Permet aux boutons de revenir à la ligne proprement si l'écran est petit */
+    padding-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .category-filters {
+        /* Sur mobile, crée un défilement horizontal fluide avec le doigt */
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    .btn-filter {
+        flex: 0 0 auto; /* Empêche les boutons de se déformer ou de rétrécir */
+    }
+}
+
+.btn-filter {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-filter:hover {
+    background: #f1f5f9;
+    color: var(--text-main);
+}
+
+.btn-filter.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+.search-container {
+    margin-bottom: 40px;
+}
+
+#searchBar {
+    width: 100%;
+    padding: 14px 20px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s;
+}
+
+#searchBar:focus {
+    border-color: var(--accent);
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+}
+
+/* ==========================================================================
+   GRILLE ET CARTES DE JEUX
+   ========================================================================== */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.game-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+    position: relative;
+    height: 180px;
+    background: #e2e8f0;
+}
+
+.card-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card-badge.free {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.card-badge.premium {
+    background: #fef9c3;
+    color: #a16207;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.game-rating {
+    color: #ea580c; /* Orange vif pour les étoiles */
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.rating-number {
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+.card-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.card-body p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 14px;
+}
+
+.game-size {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-view-more {
+    text-decoration: none;
+    background: #f1f5f9;
+    color: var(--text-main);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-view-more:hover {
+    background: #e2e8f0;
+}
+
+/* Boutons d'administration sur les cartes corrigés pour le thème clair */
+.btn-edit-card, .btn-delete-card {
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+}
+
+.btn-edit-card {
+    background-color: #fef3c7; /* Fond ambre doux */
+    color: #d97706;            /* Dessin crayon marron/ambre */
+}
+
+.btn-delete-card {
+    background-color: #fee2e2; /* Fond rouge très doux */
+    color: #dc2626;            /* Croix rouge vive */
+}
+
+.btn-edit-card:hover, .btn-delete-card:hover {
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   PAGE DÉTAILS DU JEU
+   ========================================================================== */
+.btn-back {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 24px;
+    transition: color 0.2s;
+}
+
+.btn-back:hover {
+    color: var(--accent);
+}
+
+.game-details-layout {
+    display: flex;
+    gap: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+.details-image {
+    flex: 1;
+    max-width: 400px;
+    height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details-info {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.details-info h1 {
+    font-size: 28px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+}
+
+.specs-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.specs-box h4 {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.specs-box p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.btn-big-download {
+    text-decoration: none;
+    background: var(--accent);
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: background 0.2s;
+    text-align: center;
+}
+
+.btn-big-download:hover {
+    background: var(--accent-hover);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.main-footer {
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-nav);
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.main-footer p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
