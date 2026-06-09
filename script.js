@@ -1,5 +1,5 @@
-const API_URL = "http://127.0.0.1:5000/api/jeux";
-const AUTH_URL = "http://127.0.0.1:5000/api/admin";
+const API_URL = "https://mbouguillaume.pythonanywhere.com/api/jeux";
+const AUTH_URL = "https://mbouguillaume.pythonanywhere.com/api/admin";
 
 let tousLesJeux = [];
 let categorieActuelle = "Tous";
